@@ -1,0 +1,178 @@
+# =============================================================================
+# Emotion & Motivation Distilled — .gitignore  (Psyche L2)
+# =============================================================================
+
+# ── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+
+# Distribution / Packaging
+.Python
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+sdist/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ── Jupyter Notebook ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# ── NumPy / SciPy cache ──────────────────────────────────────────────────────
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# ── 감정·동기 실험 산출물 ────────────────────────────────────────────────────
+# 핵심 정동 매핑, 아이오와 도박 체성표지 시행 로그, 내수용 예측, 감정 조절 비교의 직렬화 결과
+core_affect_runs/        # valence-arousal 매핑
+igt_runs/                # 아이오와 도박 과제 시행
+somatic_marker_runs/     # 체성표지·SCR 갱신
+interoception_sims/      # 내수용 예측 오차 시뮬레이션
+regulation_runs/         # 재평가 vs 억제 비교
+wanting_liking_runs/     # 보상 해리 시뮬레이션
+*.trials
+
+# ── Experiment outputs ───────────────────────────────────────────────────────
+# 생성된 그림 (각 챕터)
+# Ch1: 감정 4요소 해리 · 고전 이론 비교 도식
+# Ch2: 핵심 정동 공간 · 기본 vs 구성된 감정 증거 · 편도체 메타분석
+# Ch3: 아이오와 도박 학습 곡선 · 체성표지 경로 · 예기적 SCR
+# Ch4: 내수용 경로 · 예측 오차 곡선 · 내수용 정확도-감정 상관
+# Ch5: 편도체 회로 · 전두-변연 조절 · wanting/liking 신경 분리
+# Ch6: 과정당화 효과 · BIS/BAS · 목표-자기효능감
+# Ch7: 핵심 정동 · IGT 시뮬레이션 · 내수용 예측 · 감정 조절 비교
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+*.gif
+*.mp4
+
+# 결과 / 로그
+results/
+outputs/
+logs/
+runs/
+*.log
+*.csv
+*.tsv
+
+# ── 매개변수 sweep ───────────────────────────────────────────────────────────
+# 체성표지 강도 sweep · 내수용 정밀도 sweep · 학습률·조절 전략 앙상블
+sweeps/
+param_studies/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── 대규모 시뮬레이션 cache ──────────────────────────────────────────────────
+sim_cache/
+ensemble_cache/
+batch_results/
+
+# ── IDE / Editor ─────────────────────────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+*.code-workspace
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+.directory
+
+# ── Documentation build ──────────────────────────────────────────────────────
+docs/_build/
+docs/generated/
+site/
+.mkdocs_cache/
+
+# ── LaTeX / 수식 PDF 빌드 ────────────────────────────────────────────────────
+# 일부 문서가 .tex 로 분석·유도 수식 export 하는 경우 대비
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.toc
+*.out
+*.bbl
+*.blg
+*.dvi
+*.lof
+*.lot
+
+# ── Secrets / Credentials ────────────────────────────────────────────────────
+.env.local
+.env.*.local
+secrets.py
+credentials.json
+*.pem
+*.key
+
+# ── Test / lint cache ────────────────────────────────────────────────────────
+.hypothesis/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── 데이터 (참조·피험자 데이터 보존, 원자료는 제외) ──────────────────────────
+# 주의: 피험자 보고·생리(ECG·SCR·EEG) 등 1인칭/생리 데이터는 IRB·개인정보 정책에 따라 커밋 금지
+data/
+datasets/
+raw/
+processed/
+subjects/
+!data/.gitkeep
